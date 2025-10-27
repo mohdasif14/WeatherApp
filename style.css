@@ -1,0 +1,98 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    position: relative;
+    background-image: url('beautiful-sunrise-with-fluffy-clouds-blue-sky.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: cover;
+    filter: blur(6px); /* This blurs the background */
+    z-index: 0;
+}
+
+.container > * {
+    position: relative;
+    z-index: 1; /* Keeps your content above the blur */
+}
+
+.searchDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px;
+}
+
+
+input {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 12px;
+    width: 280px;
+    outline: none;
+    font-size: 16px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+input:focus {
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+    transform: scale(1.03);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0563c7, #2fc271);
+    color: white;
+    margin-left: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: linear-gradient(135deg, #0454a9, #27a962);
+}
+
+#currentLocation{
+    color: #ffffff;
+    cursor: pointer;
+    width: fit-content;
+    margin: auto;
+}
+
+.weatherDetails{
+    display: flex;
+    gap: 20px;
+    font-size: large;
+    color: #ffffff;
+}
+
+.tempResult{
+    font-size: 50px;
+    color: #000;
+}
